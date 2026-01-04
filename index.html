@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DÜMEN GRUP | Dijital İçerik, Teknoloji ve Sanat Ekosistemi</title>
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-black: #050505;
+            --matte-gray: #1a1a1a;
+            --dark-red: #8B0000;
+            --glow-red: #ff1a1a;
+            --text-white: #f5f5f5;
+            --glass-bg: rgba(255, 255, 255, 0.02);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --transition-speed: 0.8s;
+            --transition-easing: cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* --- TEMEL AYARLAR --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-black);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.8;
+            background-color: var(--bg-black);
+        }
+
+        /* --- GPU DESTEKLİ AKIŞKAN ARKA PLAN --- */
+        .liquid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: var(--bg-black);
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .blob {
+            position: absolute;
+            width: 80vmax;
+            height: 80vmax;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+        }
+
+        .blob-1 {
+            background: radial-gradient(circle, var(--dark-red) 0%, transparent 70%);
+            top: -10%;
+            left: -10%;
+            animation: flow-1 40s infinite alternate ease-in-out;
+        }
+
+        .blob-2 {
+            background: radial-gradient(circle, var(--matte-gray) 0%, transparent 70%);
+            bottom: -10%;
+            right: -10%;
+            animation: flow-2 45s infinite alternate ease-in-out;
+        }
+
+        .blob-3 {
+            background: radial-gradient(circle, #2a0000 0%, transparent 60%);
+            top: 40%;
+            left: 30%;
+            animation: flow-3 35s infinite alternate ease-in-out;
+        }
+
+        @keyframes flow-1 {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(15%, 10%, 0) scale(1.2) rotate(45deg); }
+        }
+        @keyframes flow-2 {
+            0% { transform: translate3d(0, 0, 0) scale(1.1); }
+            100% { transform: translate3d(-10%, -15%, 0) scale(0.9) rotate(-30deg); }
+        }
+        @keyframes flow-3 {
+            0% { transform: translate3d(-5%, 5%, 0) scale(1); }
+            100% { transform: translate3d(5%, -5%, 0) scale(1.3); }
+        }
+
+        /* --- MODERN DG LOGO --- */
+        .header-logo {
+            padding: 4rem 0 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dg-logo {
+            width: 100px;
+            height: 100px;
+            cursor: pointer;
+            filter: drop-shadow(0 0 10px rgba(139, 0, 0, 0.5));
+            transition: transform 0.6s var(--transition-easing);
+        }
+
+        .dg-logo:hover {
+            transform: scale(1.1) rotate(5deg);
+            filter: drop-shadow(0 0 20px var(--glow-red));
+        }
+
+        .dg-logo path {
+            fill: none;
+            stroke: #fff;
+            stroke-width: 2;
+            stroke-dasharray: 400;
+            stroke-dashoffset: 400;
+            animation: drawLogo 3s ease forwards;
+        }
+
+        .dg-logo .dg-accent {
+            stroke: var(--dark-red);
+            stroke-width: 3;
+        }
+
+        @keyframes drawLogo {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* --- KONTEYNER VE BÖLÜMLER --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 6rem 0;
+            min-height: 40vh;
+        }
+
+        /* --- GLASSMORPHISM CARD --- */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 4rem;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+            transition: border-color 0.5s var(--transition-easing), transform 0.5s var(--transition-easing);
+            will-change: transform;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(139, 0, 0, 0.4);
+        }
+
+        /* --- TİPOGRAFİ --- */
+        h1, h2, h3 {
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: text-shadow 0.5s var(--transition-easing), transform 0.5s var(--transition-easing);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 6rem);
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            line-height: 1;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--dark-red);
+            margin-bottom: 2.5rem;
+            font-weight: 700;
+            display: inline-block;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: white;
+            font-weight: 700;
+        }
+
+        p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #d1d1d1;
+            margin-bottom: 1.5rem;
+            text-align: justify;
+        }
+
+        /* HOVER GLOW EFEKTİ */
+        .glow-hover:hover {
+            color: white;
+            text-shadow: 0 0 15px var(--glow-red);
+            transform: translate3d(0, -3px, 0);
+        }
+
+        /* --- İŞTİRAKLER GRID --- */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .brand-item {
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            transition: all 0.5s var(--transition-easing);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .brand-item:hover {
+            background: rgba(139, 0, 0, 0.05);
+            border-color: var(--dark-red);
+            transform: translate3d(0, -10px, 0);
+        }
+
+        /* --- BUTONLAR --- */
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-top: auto;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            transition: all 0.5s var(--transition-easing);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            background: var(--dark-red);
+            border-color: var(--glow-red);
+            box-shadow: 0 0 20px var(--dark-red);
+            transform: translate3d(0, -4px, 0) scale(1.05);
+            letter-spacing: 2px;
+        }
+
+        /* --- LEGAL SECTION --- */
+        .legal-box {
+            border-left: 5px solid var(--dark-red);
+            padding-left: 2rem;
+            margin: 2rem 0;
+        }
+
+        .legal-highlight {
+            color: #fff;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .manevi-izin {
+            background: rgba(139, 0, 0, 0.1);
+            padding: 1.5rem;
+            border-radius: 20px;
+            border: 1px dashed var(--dark-red);
+            margin: 2rem 0;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            padding: 5rem 0;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+            color: #777;
+            letter-spacing: 2px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        /* --- SCROLL REVEAL ANIMASYONU --- */
+        .reveal {
+            opacity: 0;
+            transform: translate3d(0, 40px, 0);
+            transition: opacity var(--transition-speed) var(--transition-easing), 
+                        transform var(--transition-speed) var(--transition-easing);
+            will-change: transform, opacity;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .glass-card { padding: 2.5rem 1.5rem; border-radius: 30px; }
+            h1 { font-size: 3rem; margin-bottom: 2rem; }
+            h2 { font-size: 1.6rem; }
+            .brand-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "framer-motion": "https://esm.sh/framer-motion@^12.23.26",
+    "@react-three/fiber": "https://esm.sh/@react-three/fiber@^9.5.0",
+    "@react-three/drei": "https://esm.sh/@react-three/drei@^10.7.7",
+    "three": "https://esm.sh/three@^0.182.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+
+    <!-- GPU DESTEKLİ ARKA PLAN -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- DG LOGO -->
+    <header class="header-logo reveal">
+        <svg class="dg-logo" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <!-- D Harfi -->
+            <path d="M30 25 V75 H50 C65 75 75 65 75 50 C75 35 65 25 50 25 Z" />
+            <!-- G Harfi (Modern Kesit) -->
+            <path class="dg-accent" d="M70 45 C70 30 55 20 40 20 C25 20 15 35 15 50 C15 65 25 80 40 80 C55 80 70 70 70 55 H45 V65" />
+        </svg>
+    </header>
+
+    <div class="container">
+        <h1 class="reveal glow-hover">DÜMEN GRUP</h1>
+
+        <!-- BİYOGRAFİ VE YOLCULUK -->
+        <section id="vizyon">
+            <div class="glass-card reveal">
+                <h2 class="glow-hover">YOLCULUK VE VİZYON</h2>
+                <p>
+                    Dümen Grup'un temelleri, dijital evrenin uçsuz bucaksız derinliklerinde kendine özgü bir rota belirleme arzusuyla 2023 yılında atıldı. Biz bir 'ajans' değiliz; biz yaratıcılığın kodla, estetiğin stratejiyle buluştuğu çok yönlü bir <strong>Dijital İçerik, Teknoloji ve Sanat Ekosistemi</strong>yiz.
+                </p>
+                <p>
+                    Mert Enes Yavuz liderliğinde çıktığımız bu yolculukta, her projeyi bir iş değil, birer dijital sanat eseri olarak gördük. Samimiyetimizi profesyonelliğimizle harmanlayarak, markalarımıza sadece bir hizmet değil, sarsılmaz bir dijital karakter sunduk. Geleceği sadece takip etmiyor, onu kendi ellerimizle kurguluyoruz.
+                </p>
+                <p style="font-weight: 600; color: var(--dark-red); font-style: italic;">"Rotayı biz belirleriz, fırtınayı siz izlersiniz."</p>
+            </div>
+        </section>
+
+        <!-- EKOSİSTEM VE İŞTİRAKLER -->
+        <section id="ekosistem">
+            <div class="glass-card reveal">
+                <h2 class="glow-hover">DİJİTAL EKOSİSTEMİMİZ</h2>
+                <p>Ekosistemimiz altında her biri kendi ruhuna sahip markalarımızla geleceğin dijital dünyasını ilmek ilmek işliyoruz.</p>
+
+                <div class="brand-grid">
+                    <!-- KASKETİN FIRTINASI -->
+                    <div class="brand-item reveal">
+                        <h3 class="glow-hover">KASKETİN FIRTINASI</h3>
+                        <p>Trabzonspor’un efsanevi ruhunu ve Karadeniz'in hırçın doğasını dijital kurguyla buluşturan devasa görsel arşivimiz.</p>
+                        <div class="btn-group">
+                            <a href="https://tiktok.com/@kasketinfirtinasi" target="_blank" class="btn">TikTok</a>
+                            <a href="https://www.instagram.com/kasketinfirtinasi" target="_blank" class="btn">Instagram</a>
+                        </div>
+                    </div>
+
+                    <!-- PREME YAZILIM -->
+                    <div class="brand-item reveal">
+                        <h3 class="glow-hover">PREME YAZILIM</h3>
+                        <p>Teknolojiyi güvenlikle, kodu sanatla birleştiren yazılım kolumuz. Geleceğin dijital mimarilerini burada inşa ediyoruz.</p>
+                        <div class="btn-group">
+                            <a href="https://sites.google.com/view/kalvinspace2" target="_blank" class="btn">Web Sitesi</a>
+                            <a href="https://www.instagram.com/premeyzlm" target="_blank" class="btn">Instagram</a>
+                            <a href="https://tiktok.com/@premeyzlm" target="_blank" class="btn">TikTok</a>
+                        </div>
+                    </div>
+
+                    <!-- DÜMEN TRABZON 2008 -->
+                    <div class="brand-item reveal">
+                        <h3 class="glow-hover">DÜMEN TRABZON 2008</h3>
+                        <p>2023 yılında temelleri atılan, taraftar etkileşimini dijital sanatın sınırlarına taşıyan bağımsız spor platformumuz.</p>
+                        <div class="btn-group">
+                            <a href="https://mertenes616188-blip.github.io/dumentrabzonnn/" target="_blank" class="btn">Web</a>
+                            <a href="https://www.instagram.com/dtrabzon2008" target="_blank" class="btn">Instagram</a>
+                            <a href="https://tiktok.com/@dtrabzon2008" target="_blank" class="btn">TikTok</a>
+                            <a href="https://x.com/DumenT2008" target="_blank" class="btn">X</a>
+                        </div>
+                    </div>
+
+                    <!-- DÜMEN GRUP ANA MARKA -->
+                    <div class="brand-item reveal">
+                        <h3 class="glow-hover">DÜMEN GRUP ANA MARKA</h3>
+                        <p>Tüm iştiraklerimizin kalbi ve stratejik yönetim merkezi. Ekosistemin resmi yüzü ve vizyoner durağı.</p>
+                        <div class="btn-group">
+                            <a href="https://tiktok.com/@dmengrupofficial" target="_blank" class="btn">TikTok</a>
+                            <a href="https://www.instagram.com/dumengrupofficial" target="_blank" class="btn">Instagram</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- YASAL VE TELİF -->
+        <section id="legal">
+            <div class="glass-card reveal">
+                <h2 class="glow-hover">YASAL HAKLAR VE MANEVİ İZİN</h2>
+                
+                <div class="legal-box">
+                    <span class="legal-highlight">Veri Gizliliği:</span>
+                    <p>Dümen Grup ekosisteminde veri avcılığına yer yoktur. Kullanıcılarımızdan hiçbir şekilde veri toplamıyor, gizliliğinizi en az kendi emeğimiz kadar kutsal sayıyoruz.</p>
+                </div>
+
+                <div class="manevi-izin">
+                    <span class="legal-highlight" style="color: var(--glow-red);">MANEVİ GÜNLER İSTİSNASI:</span>
+                    <p>
+                        Cuma mesajları, Kandil geceleri ve diğer tüm manevi/milli özel gün paylaşımlarımız tüm halkımıza açıktır. Bu içerikleri dilediğiniz gibi indirebilir, paylaşabilir veya ekran görüntüsü alabilirsiniz. Helali hoş olsun.
+                    </p>
+                </div>
+
+                <div class="legal-box">
+                    <span class="legal-highlight">YASAL KORUMA:</span>
+                    <p>
+                        Yukarıda belirtilen özel günler haricindeki tüm video editleri, grafik tasarımları, özgün kod yapıları ve stratejik metinler Dümen Grup'un emeğidir. Yazılı izin alınmadan ticari amaçla kullanılması veya izinsiz paylaşılması yasaktır.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Dümen Grup | Tüm Hakları Saklıdır.</p>
+            <p style="margin-top: 0.8rem; opacity: 0.5; font-size: 0.7rem; letter-spacing: 4px;">MERT ENES YAVUZ</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- SCROLL REVEAL MOTORU ---
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                } else {
+                    // Animasyonun her seferinde tekrar tetiklenmesi için:
+                    entry.target.classList.remove('active'); 
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => {
+            revealObserver.observe(el);
+        });
+
+        // --- ARKA PLAN BLOBLARI İÇİN MOUSE PARALLAX ---
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth - 0.5) * 40;
+            const y = (e.clientY / window.innerHeight - 0.5) * 40;
+            
+            const blobs = document.querySelectorAll('.blob');
+            blobs.forEach((blob, index) => {
+                const speed = (index + 1) * 0.5;
+                blob.style.transform = `translate3d(${x * speed}px, ${y * speed}px, 0)`;
+            });
+        });
+
+        // --- GPU DOSTU SMOOTH SCROLL ---
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
